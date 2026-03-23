@@ -18,6 +18,7 @@ A browser-based tool for estimating quarterly capital gains tax liability across
 ---
 
 ## Input Fields
+Group input by accounts.
 
 ### Short-Term Gains and Losses
 | Field | Type | Default | Description |
@@ -34,8 +35,12 @@ A browser-based tool for estimating quarterly capital gains tax liability across
 ### Dividends and Interest
 | Field | Type | Default | Description |
 |---|---|---|---|
-| Qualified Dividends | Number |  | Taxed at the long-term capital gains rate (24%) |
 | Ordinary Dividends and Interest | Number |  | Taxed at the selected federal ordinary income rate |
+
+### Account Types
+There are two account types (Brokerage and Cash). Brokerage Accounts have Short-Term Gains and Losses, Long-Term Gains and Losses, and Dividends and Interest.  Cash accounts only have Dividends and Interest.
+
+There are 6 defaulted accounts: SMA, INTL SMA, Joint Brokerage, General, Escrow, Car Savings.  Brokerage accounts are: SMA, INTL SMA, Joint Brokerage.  Cash accounts are: General, Escrow, Car Savings.  
 
 ### Reserve
 | Field | Type | Default | Description |
@@ -44,9 +49,7 @@ A browser-based tool for estimating quarterly capital gains tax liability across
 | Notes | Text | (empty) | Optional note for context, stored with the entry |
 
 ### Cards
-- Make Short-Term Gains and Losses, Long-Term Gains and Losses, and Dividends and Interest cards that can be added by clicking a plus button.  
-- At the botton of each section (Short-Term Gains and Losses, Long-Term Gains and Losses, and Dividends and Interest), have a total for Realized Gains and Realized Losses.
-- default to having the 6 cards for each with the following labels: SMA, INTL SMA, Joint Brokerage, General, Escrow, Car Savings
+- Make Accounts cards that can be added by clicking a plus button.  .
 
 ---
 
@@ -57,6 +60,9 @@ Build selector based on 2026 married filer tax rates for federal taxes.  Use Opt
 
 ### Minnesota State Income Rate
 Build selector based on 2026 married filer tax rates for Minnesota taxes.  Use Option, Rate as the fields.  The tax bracket is the option.  Rate corresponds to the actual tax rate for the bracket.
+
+## federal long term capital gains rate
+Determine the federal capital gains tax rate for long term gains and include the Net Investment Income Tax into this rate.
 
 ---
 
@@ -76,7 +82,7 @@ Net Long-Term  = Long-Term Gains  - Long-Term Losses
 ### Federal Tax
 ```
 Federal Ordinary Tax = (Taxable Short-Term + Ordinary Dividends and Interest) x Federal Rate
-Federal Long-Term Tax = (Taxable Long-Term + Qualified Dividends) x 0.24
+Federal Long-Term Tax = (Taxable Long-Term + Qualified Dividends) x federal long term capital gains rate
 Federal Total = Federal Ordinary Tax + Federal Long-Term Tax
 ```
 
@@ -151,7 +157,7 @@ The summary panel shows the following calculated values, updated dynamically on 
 
 ## Assumptions and Disclaimers
 
-- Long-term capital gains are taxed at a flat federal rate of 24%, per the configuration specified for this tool.
+- Long-term capital gains are taxed at a flat federal rate leveraging the 2026 federal tax rate for capital gains
 - Qualified dividends are treated as long-term capital gains for federal tax purposes.
 - Minnesota does not distinguish between short-term and long-term gains; all are taxed as ordinary income at the selected state rate.
 - Loss offsetting is applied within the same category first, then cross-category. Losses exceeding all available gains are not carried forward within this tool.

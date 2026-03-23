@@ -22,10 +22,16 @@
       --green-bg: #d1fae5;
       --red: #c0392b;
       --red-bg: #fde8e8;
+      --purple: #6c4ab6;
+      --purple-bg: #f0ebff;
+      --teal: #1a7a6a;
+      --teal-bg: #e0f5f1;
       --radius: 12px;
       --radius-sm: 8px;
       --shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
     }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -55,7 +61,7 @@
     }
     @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
 
-    /* ── Cards ── */
+    /* ── Outer cards ── */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -71,6 +77,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .card-title {
       font-size: 13px;
@@ -79,8 +87,9 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
+    .card-header-actions { display: flex; gap: 6px; }
 
-    /* ── Add button ── */
+    /* ── Add buttons ── */
     .btn-add {
       display: flex;
       align-items: center;
@@ -88,129 +97,110 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      border: 1px solid var(--accent);
       border-radius: 999px;
       padding: 3px 10px;
-      color: var(--accent);
-      background: transparent;
       cursor: pointer;
       transition: background 0.12s;
+      border: 1px solid;
     }
-    .btn-add:hover { background: #e8f2fd; }
-    .btn-add svg { width: 12px; height: 12px; }
+    .btn-add svg { width: 11px; height: 11px; flex-shrink: 0; }
+    .btn-add-brokerage { color: var(--purple); border-color: var(--purple); background: transparent; }
+    .btn-add-brokerage:hover { background: var(--purple-bg); }
+    .btn-add-cash { color: var(--teal); border-color: var(--teal); background: transparent; }
+    .btn-add-cash:hover { background: var(--teal-bg); }
 
-    /* ── Item card rows ── */
-    .item-list { display: flex; flex-direction: column; gap: 10px; }
-
-    .item-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      background: var(--surface2);
+    /* ── Account type badge ── */
+    .type-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      padding: 2px 6px;
+      flex-shrink: 0;
     }
+    .type-badge-brokerage { background: var(--purple-bg); color: var(--purple); }
+    .type-badge-cash      { background: var(--teal-bg);   color: var(--teal); }
 
-    .item-card-header {
+    /* ── Account item cards ── */
+    .item-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .account-card { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .account-card.brokerage { border-left: 3px solid var(--purple); }
+    .account-card.cash      { border-left: 3px solid var(--teal); }
+
+    .account-card-header {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
     }
-    .item-label-input {
+    .account-label-input {
       flex: 1;
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 5px 8px;
       font-size: 13px;
+      font-weight: 600;
       font-family: inherit;
       background: var(--surface);
       color: var(--text);
+      min-width: 0;
     }
-    .item-label-input:focus { outline: none; border-color: var(--accent); }
-    .item-label-input::placeholder { color: var(--text2); }
+    .account-label-input:focus { outline: none; border-color: var(--accent); }
+    .account-label-input::placeholder { color: var(--text2); font-weight: 400; }
 
     .btn-remove {
       flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text2);
-      font-size: 16px;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 24px; height: 24px;
+      border-radius: 50%; border: none;
+      background: transparent; color: var(--text2);
+      font-size: 16px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
       transition: background 0.1s, color 0.1s;
     }
     .btn-remove:hover { background: var(--red-bg); color: var(--red); }
 
-    .item-fields {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .account-card-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .account-section-label {
+      font-size: 11px; font-weight: 600; color: var(--text2);
+      text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px;
     }
-    @media (max-width: 500px) { .item-fields { grid-template-columns: 1fr; } }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 500px) { .input-row { grid-template-columns: 1fr; } }
 
-    /* ── Section totals ── */
-    .section-totals {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .total-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-    .total-cell-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text2);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    .total-cell-value {
-      font-size: 15px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.3px;
-    }
+    .account-group { padding-bottom: 10px; border-bottom: 1px solid var(--surface2); }
+    .account-group:last-child { padding-bottom: 0; border-bottom: none; }
 
-    /* ── Field ── */
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 12px; font-weight: 500; color: var(--text2); }
+    /* ── Totals bar ── */
+    .section-totals { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .totals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 500px) { .totals-grid { grid-template-columns: 1fr 1fr; } }
+
+    .total-cell { display: flex; flex-direction: column; gap: 2px; }
+    .total-cell-label { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.3px; }
+    .total-cell-value { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
+
+    /* ── Fields ── */
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field label { font-size: 11px; font-weight: 500; color: var(--text2); }
     .field input, .field textarea, .field select {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      font-size: 14px;
-      font-family: inherit;
-      color: var(--text);
-      background: var(--surface);
-      transition: border-color 0.15s;
-      width: 100%;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 7px 10px; font-size: 13px; font-family: inherit;
+      color: var(--text); background: var(--surface2); transition: border-color 0.15s; width: 100%;
     }
     .field input:focus, .field textarea:focus, .field select:focus {
-      outline: none;
-      border-color: var(--accent);
+      outline: none; border-color: var(--accent); background: #fff;
     }
-    .field textarea { resize: vertical; min-height: 60px; }
+    .field textarea { resize: vertical; min-height: 58px; }
     .field input[type="number"] { text-align: right; }
 
     .prefix-wrap { position: relative; }
     .prefix-wrap span {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text2);
-      font-size: 14px;
-      pointer-events: none;
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--text2); font-size: 13px; pointer-events: none;
     }
     .prefix-wrap input { padding-left: 20px; }
 
@@ -218,37 +208,27 @@
     .period-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .period-bar label { font-size: 13px; font-weight: 500; color: var(--text2); }
     .period-bar select {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 6px 10px;
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--surface2);
-      color: var(--text);
-      cursor: pointer;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 6px 10px; font-size: 14px; font-family: inherit;
+      background: var(--surface2); color: var(--text); cursor: pointer;
     }
     .period-bar select:focus { outline: 2px solid var(--accent); }
 
     /* ── Rate grid ── */
-    .rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 500px) { .rate-grid { grid-template-columns: 1fr; } }
-    .rate-grid .field select { font-size: 13px; }
+    .rate-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .rate-grid { grid-template-columns: 1fr; } }
+    .rate-grid .field select { font-size: 12px; }
 
-    /* ── Input grid (reserve section) ── */
-    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 500px) { .input-grid { grid-template-columns: 1fr; } }
+    /* ── Reserve grid ── */
+    .reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 500px) { .reserve-grid { grid-template-columns: 1fr; } }
 
     /* ── Buttons ── */
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     button {
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 8px 16px;
-      cursor: pointer;
-      transition: background 0.15s, opacity 0.15s;
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      border: none; border-radius: var(--radius-sm); padding: 8px 16px;
+      cursor: pointer; transition: background 0.15s, opacity 0.15s;
     }
     .btn-primary  { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -264,22 +244,17 @@
     .summary-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
     .summary-table .section-header td {
       font-size: 11px; font-weight: 600; color: var(--text2);
-      text-transform: uppercase; letter-spacing: 0.4px;
-      padding-top: 14px; border-bottom: none;
+      text-transform: uppercase; letter-spacing: 0.4px; padding-top: 14px; border-bottom: none;
     }
     .summary-table .total-row td {
       font-weight: 700; font-size: 14px; padding-top: 10px;
       border-top: 2px solid var(--border); border-bottom: none;
     }
-
     .positive { color: var(--green); }
     .negative { color: var(--red); }
 
-    /* ── Balance ── */
-    .balance-block {
-      margin-top: 14px; padding: 14px;
-      border-radius: var(--radius-sm); text-align: center;
-    }
+    /* ── Balance block ── */
+    .balance-block { margin-top: 14px; padding: 14px; border-radius: var(--radius-sm); text-align: center; }
     .balance-block.positive-bg { background: var(--green-bg); }
     .balance-block.negative-bg { background: var(--red-bg); }
     .balance-block.neutral-bg  { background: var(--surface2); }
@@ -296,15 +271,10 @@
     /* ── Saved entries ── */
     .entries-list { display: flex; flex-direction: column; gap: 6px; }
     .entry-row {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      cursor: pointer;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 6px 12px;
-      align-items: center;
-      transition: background 0.1s, border-color 0.1s;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 12px; cursor: pointer;
+      display: grid; grid-template-columns: auto 1fr auto; gap: 6px 12px;
+      align-items: center; transition: background 0.1s, border-color 0.1s;
     }
     .entry-row:hover { background: var(--surface2); }
     .entry-row.active { border-color: var(--accent); background: #f0f7ff; }
@@ -343,68 +313,54 @@
       </div>
     </div>
 
-    <!-- Short-Term -->
+    <!-- Accounts -->
     <div class="card">
       <div class="card-header">
-        <div class="card-title">Short-Term Gains &amp; Losses</div>
-        <button class="btn-add" id="btn-add-st">
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
-          Add
-        </button>
-      </div>
-      <div class="item-list" id="st-list"></div>
-      <div class="section-totals">
-        <div class="total-cell">
-          <div class="total-cell-label">Total Gains</div>
-          <div class="total-cell-value positive" id="st-total-gains">$0.00</div>
-        </div>
-        <div class="total-cell">
-          <div class="total-cell-label">Total Losses</div>
-          <div class="total-cell-value negative" id="st-total-losses">$0.00</div>
+        <div class="card-title">Accounts</div>
+        <div class="card-header-actions">
+          <button class="btn-add btn-add-brokerage" id="btn-add-brokerage">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+            Brokerage
+          </button>
+          <button class="btn-add btn-add-cash" id="btn-add-cash">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+            Cash
+          </button>
         </div>
       </div>
-    </div>
 
-    <!-- Long-Term -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">Long-Term Gains &amp; Losses</div>
-        <button class="btn-add" id="btn-add-lt">
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
-          Add
-        </button>
-      </div>
-      <div class="item-list" id="lt-list"></div>
-      <div class="section-totals">
-        <div class="total-cell">
-          <div class="total-cell-label">Total Gains</div>
-          <div class="total-cell-value positive" id="lt-total-gains">$0.00</div>
-        </div>
-        <div class="total-cell">
-          <div class="total-cell-label">Total Losses</div>
-          <div class="total-cell-value negative" id="lt-total-losses">$0.00</div>
-        </div>
-      </div>
-    </div>
+      <div class="item-list" id="account-list"></div>
 
-    <!-- Dividends & Interest -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">Dividends &amp; Interest</div>
-        <button class="btn-add" id="btn-add-div">
-          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
-          Add
-        </button>
-      </div>
-      <div class="item-list" id="div-list"></div>
       <div class="section-totals">
-        <div class="total-cell">
-          <div class="total-cell-label">Total Qualified Div.</div>
-          <div class="total-cell-value" id="div-total-qual">$0.00</div>
-        </div>
-        <div class="total-cell">
-          <div class="total-cell-label">Total Ordinary Div. &amp; Interest</div>
-          <div class="total-cell-value" id="div-total-ord">$0.00</div>
+        <div class="totals-grid">
+          <div class="total-cell">
+            <div class="total-cell-label">ST Gains</div>
+            <div class="total-cell-value positive" id="tot-st-gains">$0.00</div>
+          </div>
+          <div class="total-cell">
+            <div class="total-cell-label">ST Losses</div>
+            <div class="total-cell-value negative" id="tot-st-losses">$0.00</div>
+          </div>
+          <div class="total-cell">
+            <div class="total-cell-label">Net ST</div>
+            <div class="total-cell-value" id="tot-st-net">$0.00</div>
+          </div>
+          <div class="total-cell">
+            <div class="total-cell-label">LT Gains</div>
+            <div class="total-cell-value positive" id="tot-lt-gains">$0.00</div>
+          </div>
+          <div class="total-cell">
+            <div class="total-cell-label">LT Losses</div>
+            <div class="total-cell-value negative" id="tot-lt-losses">$0.00</div>
+          </div>
+          <div class="total-cell">
+            <div class="total-cell-label">Net LT</div>
+            <div class="total-cell-value" id="tot-lt-net">$0.00</div>
+          </div>
+          <div class="total-cell">
+            <div class="total-cell-label">Ord. Div. &amp; Int.</div>
+            <div class="total-cell-value" id="tot-ord">$0.00</div>
+          </div>
         </div>
       </div>
     </div>
@@ -412,7 +368,7 @@
     <!-- Reserve -->
     <div class="card">
       <div class="card-title" style="margin-bottom:14px">Reserve &amp; Notes</div>
-      <div class="input-grid">
+      <div class="reserve-grid">
         <div class="field">
           <label for="set-aside">Amount Set Aside</label>
           <div class="prefix-wrap"><span>$</span><input type="number" id="set-aside" min="0" step="0.01" placeholder="0" /></div>
@@ -429,7 +385,7 @@
       <div class="card-title" style="margin-bottom:14px">Tax Rate Selectors</div>
       <div class="rate-grid">
         <div class="field">
-          <label for="fed-rate">Federal Ordinary Income Rate (2026 Married)</label>
+          <label for="fed-rate">Federal Ordinary Income (2026 Married)</label>
           <select id="fed-rate">
             <option value="0.10">10% — $0 to $23,850</option>
             <option value="0.15">15% — $23,851 to $96,950</option>
@@ -441,7 +397,16 @@
           </select>
         </div>
         <div class="field">
-          <label for="mn-rate">Minnesota State Income Rate (2026 Married)</label>
+          <label for="lt-rate">Federal Long-Term Capital Gains + NIIT (2026 Married)</label>
+          <select id="lt-rate">
+            <option value="0.00">0% — $0 to $94,050</option>
+            <option value="0.15">15% — $94,051 to $250,000</option>
+            <option value="0.188" selected>18.8% (15% + 3.8% NIIT) — $250,001 to $583,750</option>
+            <option value="0.238">23.8% (20% + 3.8% NIIT) — Over $583,750</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mn-rate">Minnesota State Income (2026 Married)</label>
           <select id="mn-rate">
             <option value="0.0535">5.35% — $0 to $44,050</option>
             <option value="0.068">6.80% — $44,051 to $175,340</option>
@@ -477,10 +442,10 @@
 
           <tr class="section-header"><td colspan="2">Federal Tax</td></tr>
           <tr><td>On Short-Term &amp; Ordinary Income</td><td id="sum-fed-ord"></td></tr>
-          <tr><td>On Long-Term Gains (24%)</td><td id="sum-fed-lt"></td></tr>
+          <tr><td id="sum-fed-lt-label">On Long-Term Gains</td><td id="sum-fed-lt"></td></tr>
 
           <tr class="section-header"><td colspan="2">Minnesota Tax</td></tr>
-          <tr><td>On All Taxable Gains</td><td id="sum-mn"></td></tr>
+          <tr><td>On All Taxable Income</td><td id="sum-mn"></td></tr>
 
           <tr class="total-row">
             <td>Total Estimated Tax</td>
@@ -500,9 +465,7 @@
       </div>
 
       <div class="progress-wrap" id="progress-wrap" style="display:none">
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         <div class="progress-label" id="progress-label"></div>
       </div>
     </div>
@@ -515,6 +478,17 @@
       </div>
     </div>
 
+    <!-- Disclaimer -->
+    <div class="card" style="font-size:12px;color:var(--text2);line-height:1.6">
+      <div class="card-title" style="margin-bottom:10px">Assumptions &amp; Disclaimers</div>
+      <ul style="padding-left:16px;display:flex;flex-direction:column;gap:5px;">
+        <li>Long-term capital gains are taxed at the selected 2026 federal long-term capital gains rate, inclusive of the Net Investment Income Tax where applicable.</li>
+        <li>Minnesota does not distinguish between short-term and long-term gains; all are taxed as ordinary income at the selected state rate.</li>
+        <li>Losses exceeding all available gains are not carried forward within this tool.</li>
+        <li>This tool provides estimates only and does not constitute tax advice. Consult a qualified tax professional.</li>
+      </ul>
+    </div>
+
   </div><!-- end right-col -->
 </div>
 
@@ -523,237 +497,246 @@
   'use strict';
 
   const STORAGE_KEY = 'cgEntries';
-  const DEFAULT_LABELS = ['SMA', 'INTL SMA', 'Joint Brokerage', 'General', 'Escrow', 'Car Savings'];
+
+  const DEFAULT_ACCOUNTS = [
+    { label: 'SMA',            type: 'brokerage' },
+    { label: 'INTL SMA',       type: 'brokerage' },
+    { label: 'Joint Brokerage',type: 'brokerage' },
+    { label: 'General',        type: 'cash' },
+    { label: 'Escrow',         type: 'cash' },
+    { label: 'Car Savings',    type: 'cash' },
+  ];
 
   // ── DOM refs ──────────────────────────────────────────────────────────────
-  const selQ    = document.getElementById('sel-quarter');
-  const selY    = document.getElementById('sel-year');
-  const inAside = document.getElementById('set-aside');
-  const inNotes = document.getElementById('notes');
-  const inFed   = document.getElementById('fed-rate');
-  const inMN    = document.getElementById('mn-rate');
+  const selQ        = document.getElementById('sel-quarter');
+  const selY        = document.getElementById('sel-year');
+  const inAside     = document.getElementById('set-aside');
+  const inNotes     = document.getElementById('notes');
+  const inFed       = document.getElementById('fed-rate');
+  const inLT        = document.getElementById('lt-rate');
+  const inMN        = document.getElementById('mn-rate');
+  const accountList = document.getElementById('account-list');
 
-  const stList  = document.getElementById('st-list');
-  const ltList  = document.getElementById('lt-list');
-  const divList = document.getElementById('div-list');
+  const totStGains  = document.getElementById('tot-st-gains');
+  const totStLosses = document.getElementById('tot-st-losses');
+  const totStNet    = document.getElementById('tot-st-net');
+  const totLtGains  = document.getElementById('tot-lt-gains');
+  const totLtLosses = document.getElementById('tot-lt-losses');
+  const totLtNet    = document.getElementById('tot-lt-net');
+  const totOrd      = document.getElementById('tot-ord');
 
-  const stTotalGains   = document.getElementById('st-total-gains');
-  const stTotalLosses  = document.getElementById('st-total-losses');
-  const ltTotalGains   = document.getElementById('lt-total-gains');
-  const ltTotalLosses  = document.getElementById('lt-total-losses');
-  const divTotalQual   = document.getElementById('div-total-qual');
-  const divTotalOrd    = document.getElementById('div-total-ord');
-
-  const sumST     = document.getElementById('sum-st');
-  const sumLT     = document.getElementById('sum-lt');
-  const sumDiv    = document.getElementById('sum-div');
-  const sumFedOrd = document.getElementById('sum-fed-ord');
-  const sumFedLT  = document.getElementById('sum-fed-lt');
-  const sumMN     = document.getElementById('sum-mn');
-  const sumTotal  = document.getElementById('sum-total');
-  const sumAside  = document.getElementById('sum-aside');
-  const balBlock  = document.getElementById('balance-block');
-  const balAmount = document.getElementById('balance-amount');
-  const balSub    = document.getElementById('balance-subtext');
-  const progWrap  = document.getElementById('progress-wrap');
-  const progFill  = document.getElementById('progress-fill');
-  const progLabel = document.getElementById('progress-label');
-
-  const btnSave     = document.getElementById('btn-save');
-  const btnDelete   = document.getElementById('btn-delete');
-  const btnClear    = document.getElementById('btn-clear');
-  const entriesList = document.getElementById('entries-list');
+  const sumST         = document.getElementById('sum-st');
+  const sumLT         = document.getElementById('sum-lt');
+  const sumDiv        = document.getElementById('sum-div');
+  const sumFedOrd     = document.getElementById('sum-fed-ord');
+  const sumFedLT      = document.getElementById('sum-fed-lt');
+  const sumFedLTLabel = document.getElementById('sum-fed-lt-label');
+  const sumMN         = document.getElementById('sum-mn');
+  const sumTotal      = document.getElementById('sum-total');
+  const sumAside      = document.getElementById('sum-aside');
+  const balBlock      = document.getElementById('balance-block');
+  const balAmount     = document.getElementById('balance-amount');
+  const balSub        = document.getElementById('balance-subtext');
+  const progWrap      = document.getElementById('progress-wrap');
+  const progFill      = document.getElementById('progress-fill');
+  const progLabel     = document.getElementById('progress-label');
+  const btnSave       = document.getElementById('btn-save');
+  const btnDelete     = document.getElementById('btn-delete');
+  const btnClear      = document.getElementById('btn-clear');
+  const entriesList   = document.getElementById('entries-list');
 
   // ── Helpers ───────────────────────────────────────────────────────────────
-  const fmt = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n);
+  const fmt    = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n);
   const numVal = el => { const v = parseFloat(el.value); return isNaN(v) ? 0 : v; };
-  const sumField = (list, cls) => Array.from(list.querySelectorAll(cls)).reduce((s, el) => s + numVal(el), 0);
+  const currentKey = () => `${selQ.value}_${selY.value}`;
+  const loadStorage = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } };
+  const saveStorage = d => localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 
-  function currentKey() { return `${selQ.value}_${selY.value}`; }
-  function loadStorage() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } }
-  function saveStorage(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+  const PLUS_SVG = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>`;
 
-  // ── Card builders ─────────────────────────────────────────────────────────
-  function makeGainLossCard(container, data = {}) {
+  // ── Account card builder ──────────────────────────────────────────────────
+  function makeAccountCard(data = {}) {
+    const type  = data.type === 'cash' ? 'cash' : 'brokerage';
+    const stG   = data.stGains  != null ? data.stGains  : '';
+    const stL   = data.stLosses != null ? data.stLosses : '';
+    const ltG   = data.ltGains  != null ? data.ltGains  : '';
+    const ltL   = data.ltLosses != null ? data.ltLosses : '';
+    const oD    = data.ordDiv   != null ? data.ordDiv   : '';
+
     const card = document.createElement('div');
-    card.className = 'item-card';
-    card.innerHTML = `
-      <div class="item-card-header">
-        <input class="item-label-input" type="text" placeholder="Label (optional)" value="${esc(data.label || '')}" />
-        <button class="btn-remove" title="Remove">&times;</button>
-      </div>
-      <div class="item-fields">
-        <div class="field">
-          <label>Realized Gains</label>
-          <div class="prefix-wrap"><span>$</span><input class="gains-input" type="number" min="0" step="0.01" placeholder="0" value="${data.gains != null ? data.gains : ''}" /></div>
+    card.className = `account-card ${type}`;
+    card.dataset.type = type;
+
+    const stLtGroups = type === 'brokerage' ? `
+      <div class="account-group">
+        <div class="account-section-label">Short-Term Gains &amp; Losses</div>
+        <div class="input-row">
+          <div class="field">
+            <label>Realized Gains</label>
+            <div class="prefix-wrap"><span>$</span><input class="st-gains" type="number" min="0" step="0.01" placeholder="0" value="${stG}" /></div>
+          </div>
+          <div class="field">
+            <label>Realized Losses (enter positive)</label>
+            <div class="prefix-wrap"><span>$</span><input class="st-losses" type="number" min="0" step="0.01" placeholder="0" value="${stL}" /></div>
+          </div>
         </div>
-        <div class="field">
-          <label>Realized Losses (enter positive)</label>
-          <div class="prefix-wrap"><span>$</span><input class="losses-input" type="number" min="0" step="0.01" placeholder="0" value="${data.losses != null ? data.losses : ''}" /></div>
+      </div>
+      <div class="account-group">
+        <div class="account-section-label">Long-Term Gains &amp; Losses</div>
+        <div class="input-row">
+          <div class="field">
+            <label>Realized Gains</label>
+            <div class="prefix-wrap"><span>$</span><input class="lt-gains" type="number" min="0" step="0.01" placeholder="0" value="${ltG}" /></div>
+          </div>
+          <div class="field">
+            <label>Realized Losses (enter positive)</label>
+            <div class="prefix-wrap"><span>$</span><input class="lt-losses" type="number" min="0" step="0.01" placeholder="0" value="${ltL}" /></div>
+          </div>
+        </div>
+      </div>` : '';
+
+    card.innerHTML = `
+      <div class="account-card-header">
+        <span class="type-badge type-badge-${type}">${type}</span>
+        <input class="account-label-input" type="text" placeholder="Account name" value="${esc(data.label || '')}" />
+        <button class="btn-remove" title="Remove account">&times;</button>
+      </div>
+      <div class="account-card-body">
+        ${stLtGroups}
+        <div class="account-group">
+          <div class="account-section-label">Dividends &amp; Interest</div>
+          <div class="input-row">
+            <div class="field">
+              <label>Ordinary Dividends &amp; Interest</label>
+              <div class="prefix-wrap"><span>$</span><input class="ord-div" type="number" min="0" step="0.01" placeholder="0" value="${oD}" /></div>
+            </div>
+          </div>
         </div>
       </div>`;
+
     card.querySelector('.btn-remove').addEventListener('click', () => { card.remove(); recalc(); });
-    container.appendChild(card);
+    accountList.appendChild(card);
   }
 
-  function makeDivCard(container, data = {}) {
-    const card = document.createElement('div');
-    card.className = 'item-card';
-    card.innerHTML = `
-      <div class="item-card-header">
-        <input class="item-label-input" type="text" placeholder="Label (optional)" value="${esc(data.label || '')}" />
-        <button class="btn-remove" title="Remove">&times;</button>
-      </div>
-      <div class="item-fields">
-        <div class="field">
-          <label>Qualified Dividends</label>
-          <div class="prefix-wrap"><span>$</span><input class="qual-input" type="number" min="0" step="0.01" placeholder="0" value="${data.qualDiv != null ? data.qualDiv : ''}" /></div>
-        </div>
-        <div class="field">
-          <label>Ordinary Dividends &amp; Interest</label>
-          <div class="prefix-wrap"><span>$</span><input class="ord-input" type="number" min="0" step="0.01" placeholder="0" value="${data.ordDiv != null ? data.ordDiv : ''}" /></div>
-        </div>
-      </div>`;
-    card.querySelector('.btn-remove').addEventListener('click', () => { card.remove(); recalc(); });
-    container.appendChild(card);
-  }
-
-  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
-
-  // ── Collect card data ─────────────────────────────────────────────────────
-  function collectGainLoss(list) {
-    return Array.from(list.querySelectorAll('.item-card')).map(c => ({
-      label:  c.querySelector('.item-label-input').value.trim(),
-      gains:  numVal(c.querySelector('.gains-input')),
-      losses: numVal(c.querySelector('.losses-input')),
-    }));
-  }
-
-  function collectDiv(list) {
-    return Array.from(list.querySelectorAll('.item-card')).map(c => ({
-      label:  c.querySelector('.item-label-input').value.trim(),
-      qualDiv: numVal(c.querySelector('.qual-input')),
-      ordDiv:  numVal(c.querySelector('.ord-input')),
-    }));
+  // ── Collect accounts ──────────────────────────────────────────────────────
+  function collectAccounts() {
+    return Array.from(accountList.querySelectorAll('.account-card')).map(c => {
+      const type = c.dataset.type;
+      return {
+        label:    c.querySelector('.account-label-input').value.trim(),
+        type,
+        stGains:  type === 'brokerage' ? numVal(c.querySelector('.st-gains'))  : 0,
+        stLosses: type === 'brokerage' ? numVal(c.querySelector('.st-losses')) : 0,
+        ltGains:  type === 'brokerage' ? numVal(c.querySelector('.lt-gains'))  : 0,
+        ltLosses: type === 'brokerage' ? numVal(c.querySelector('.lt-losses')) : 0,
+        ordDiv:   numVal(c.querySelector('.ord-div')),
+      };
+    });
   }
 
   // ── Calculation ───────────────────────────────────────────────────────────
   function calculate() {
-    const stCards  = collectGainLoss(stList);
-    const ltCards  = collectGainLoss(ltList);
-    const divCards = collectDiv(divList);
-
-    const stG  = stCards.reduce((s, c) => s + c.gains, 0);
-    const stL  = stCards.reduce((s, c) => s + c.losses, 0);
-    const ltG  = ltCards.reduce((s, c) => s + c.gains, 0);
-    const ltL  = ltCards.reduce((s, c) => s + c.losses, 0);
-    const qDiv = divCards.reduce((s, c) => s + c.qualDiv, 0);
-    const oDiv = divCards.reduce((s, c) => s + c.ordDiv, 0);
-    const aside = numVal(inAside);
+    const accounts = collectAccounts();
+    const stG  = accounts.reduce((s, a) => s + a.stGains,  0);
+    const stL  = accounts.reduce((s, a) => s + a.stLosses, 0);
+    const ltG  = accounts.reduce((s, a) => s + a.ltGains,  0);
+    const ltL  = accounts.reduce((s, a) => s + a.ltLosses, 0);
+    const oDiv = accounts.reduce((s, a) => s + a.ordDiv,   0);
+    const aside   = numVal(inAside);
     const fedRate = parseFloat(inFed.value);
+    const ltRate  = parseFloat(inLT.value);
     const mnRate  = parseFloat(inMN.value);
 
     let netST = stG - stL;
     let netLT = ltG - ltL;
-
     let taxST, taxLT;
     if (netST < 0 && netLT > 0) {
-      taxLT = Math.max(0, netLT + netST);
-      taxST = 0;
+      taxLT = Math.max(0, netLT + netST); taxST = 0;
     } else if (netLT < 0 && netST > 0) {
-      taxST = Math.max(0, netST + netLT);
-      taxLT = 0;
+      taxST = Math.max(0, netST + netLT); taxLT = 0;
     } else {
-      taxST = Math.max(0, netST);
-      taxLT = Math.max(0, netLT);
+      taxST = Math.max(0, netST); taxLT = Math.max(0, netLT);
     }
 
     const fedOrd   = (taxST + oDiv) * fedRate;
-    const fedLT    = (taxLT + qDiv) * 0.24;
+    const fedLT    = taxLT * ltRate;
     const fedTotal = fedOrd + fedLT;
-    const mnTax    = (taxST + taxLT + qDiv + oDiv) * mnRate;
+    const mnTax    = (taxST + taxLT + oDiv) * mnRate;
     const total    = fedTotal + mnTax;
     const balance  = aside - total;
 
-    return { stG, stL, ltG, ltL, qDiv, oDiv, netST, netLT, taxST, taxLT, fedOrd, fedLT, fedTotal, mnTax, total, aside, balance };
+    return { stG, stL, ltG, ltL, oDiv, netST, netLT, taxST, taxLT, fedOrd, fedLT, fedTotal, mnTax, total, aside, balance, ltRate };
   }
 
   // ── Recalc & render ───────────────────────────────────────────────────────
   function recalc() {
     const c = calculate();
 
-    // Section totals
-    stTotalGains.textContent  = fmt(c.stG);
-    stTotalLosses.textContent = fmt(c.stL);
-    ltTotalGains.textContent  = fmt(c.ltG);
-    ltTotalLosses.textContent = fmt(c.ltL);
-    divTotalQual.textContent  = fmt(c.qDiv);
-    divTotalOrd.textContent   = fmt(c.oDiv);
+    totStGains.textContent  = fmt(c.stG);
+    totStLosses.textContent = fmt(c.stL);
+    totStNet.textContent    = fmt(c.netST);
+    totStNet.className      = 'total-cell-value ' + (c.netST >= 0 ? 'positive' : 'negative');
+    totLtGains.textContent  = fmt(c.ltG);
+    totLtLosses.textContent = fmt(c.ltL);
+    totLtNet.textContent    = fmt(c.netLT);
+    totLtNet.className      = 'total-cell-value ' + (c.netLT >= 0 ? 'positive' : 'negative');
+    totOrd.textContent      = fmt(c.oDiv);
 
-    // Summary panel
     sumST.textContent = fmt(c.netST);
     sumST.className   = c.netST >= 0 ? 'positive' : 'negative';
     sumLT.textContent = fmt(c.netLT);
     sumLT.className   = c.netLT >= 0 ? 'positive' : 'negative';
-    sumDiv.textContent    = fmt(c.qDiv + c.oDiv);
-    sumFedOrd.textContent = fmt(c.fedOrd);
-    sumFedLT.textContent  = fmt(c.fedLT);
-    sumMN.textContent     = fmt(c.mnTax);
-    sumTotal.textContent  = fmt(c.total);
-    sumAside.textContent  = fmt(c.aside);
+    sumDiv.textContent        = fmt(c.oDiv);
+    sumFedOrd.textContent     = fmt(c.fedOrd);
+    sumFedLT.textContent      = fmt(c.fedLT);
+    sumFedLTLabel.textContent = `On Long-Term Gains (${(c.ltRate * 100).toFixed(1).replace(/\.0$/, '')}%)`;
+    sumMN.textContent         = fmt(c.mnTax);
+    sumTotal.textContent      = fmt(c.total);
+    sumAside.textContent      = fmt(c.aside);
 
-    // Balance
     if (c.total === 0 && c.aside === 0) {
-      balBlock.className = 'balance-block neutral-bg';
-      balAmount.textContent = '—';
-      balAmount.style.color = '';
-      balSub.textContent = '';
+      balBlock.className    = 'balance-block neutral-bg';
+      balAmount.textContent = '—'; balAmount.style.color = ''; balSub.textContent = '';
       progWrap.style.display = 'none';
     } else if (c.balance >= 0) {
-      balBlock.className = 'balance-block positive-bg';
+      balBlock.className    = 'balance-block positive-bg';
       balAmount.style.color = 'var(--green)';
       balAmount.textContent = fmt(c.balance);
-      balSub.textContent = 'over estimated tax';
+      balSub.textContent    = 'over estimated tax';
     } else {
-      balBlock.className = 'balance-block negative-bg';
+      balBlock.className    = 'balance-block negative-bg';
       balAmount.style.color = 'var(--red)';
       balAmount.textContent = fmt(Math.abs(c.balance));
-      balSub.textContent = 'short of estimated tax';
+      balSub.textContent    = 'short of estimated tax';
     }
 
     if (c.total > 0) {
       progWrap.style.display = 'block';
       const ratio = Math.min(c.aside / c.total, 1);
       progFill.style.width = (ratio * 100) + '%';
-      progFill.className = 'progress-fill' + (ratio >= 1 ? ' full' : '');
+      progFill.className   = 'progress-fill' + (ratio >= 1 ? ' full' : '');
       progLabel.textContent = (Math.min(c.aside / c.total, 9.99) * 100).toFixed(1) + '% of estimated tax set aside';
     } else {
       progWrap.style.display = 'none';
     }
   }
 
-  // ── Event delegation for dynamic card inputs ──────────────────────────────
-  [stList, ltList, divList, inAside, inFed, inMN].forEach(el => {
-    el.addEventListener('input', recalc);
-  });
+  // ── Event delegation ──────────────────────────────────────────────────────
+  accountList.addEventListener('input', recalc);
+  [inAside, inFed, inLT, inMN].forEach(el => el.addEventListener('input', recalc));
 
-  // ── Add buttons ───────────────────────────────────────────────────────────
-  document.getElementById('btn-add-st').addEventListener('click', () => { makeGainLossCard(stList); recalc(); });
-  document.getElementById('btn-add-lt').addEventListener('click', () => { makeGainLossCard(ltList); recalc(); });
-  document.getElementById('btn-add-div').addEventListener('click', () => { makeDivCard(divList); recalc(); });
+  document.getElementById('btn-add-brokerage').addEventListener('click', () => { makeAccountCard({ type: 'brokerage' }); recalc(); });
+  document.getElementById('btn-add-cash').addEventListener('click',      () => { makeAccountCard({ type: 'cash' });      recalc(); });
 
-  // ── Save / Delete / Clear ─────────────────────────────────────────────────
+  // ── Save ──────────────────────────────────────────────────────────────────
   btnSave.addEventListener('click', () => {
     const c = calculate();
     const data = loadStorage();
     data[currentKey()] = {
-      stCards:  collectGainLoss(stList),
-      ltCards:  collectGainLoss(ltList),
-      divCards: collectDiv(divList),
-      aside: numVal(inAside),
-      notes: inNotes.value.trim(),
-      fedRate: inFed.value,
-      mnRate: inMN.value,
+      accounts: collectAccounts(),
+      aside: numVal(inAside), notes: inNotes.value.trim(),
+      fedRate: inFed.value, ltRate: inLT.value, mnRate: inMN.value,
       total: c.total,
     };
     saveStorage(data);
@@ -763,6 +746,7 @@
     setTimeout(() => { btnSave.textContent = 'Save Entry'; }, 1200);
   });
 
+  // ── Delete ────────────────────────────────────────────────────────────────
   btnDelete.addEventListener('click', () => {
     if (!confirm(`Delete the entry for ${currentKey().replace('_', ' ')}?`)) return;
     const data = loadStorage();
@@ -772,82 +756,65 @@
     renderEntries();
   });
 
-  btnClear.addEventListener('click', () => {
-    clearForm();
-  });
-
-  // ── Clear form to one blank card per section ──────────────────────────────
+  // ── Clear ─────────────────────────────────────────────────────────────────
   function clearForm() {
-    stList.innerHTML = '';
-    ltList.innerHTML = '';
-    divList.innerHTML = '';
-    DEFAULT_LABELS.forEach(label => makeGainLossCard(stList,  { label }));
-    DEFAULT_LABELS.forEach(label => makeGainLossCard(ltList,  { label }));
-    DEFAULT_LABELS.forEach(label => makeDivCard(divList, { label }));
-    inAside.value = '';
-    inNotes.value = '';
-    inFed.value = '0.25';
-    inMN.value  = '0.0785';
+    accountList.innerHTML = '';
+    DEFAULT_ACCOUNTS.forEach(a => makeAccountCard(a));
+    inAside.value = ''; inNotes.value = '';
+    inFed.value = '0.25'; inLT.value = '0.188'; inMN.value = '0.0785';
     recalc();
   }
+  btnClear.addEventListener('click', clearForm);
 
-  // ── Load entry into form ──────────────────────────────────────────────────
+  // ── Load entry ────────────────────────────────────────────────────────────
   function loadEntry(key) {
     const data = loadStorage();
     const e = data[key];
     if (!e) return;
+    accountList.innerHTML = '';
 
-    stList.innerHTML = '';
-    ltList.innerHTML = '';
-    divList.innerHTML = '';
-
-    // Migrate old flat format (stG / stL scalars) to card arrays
-    if (e.stCards) {
-      e.stCards.forEach(c => makeGainLossCard(stList, c));
+    if (e.accounts) {
+      // Current format — migrate: accounts without type default to brokerage
+      e.accounts.forEach(a => makeAccountCard({ ...a, type: a.type || 'brokerage' }));
+    } else if (e.stCards || e.ltCards || e.divCards) {
+      // Old per-section arrays
+      const stC = e.stCards || [], ltC = e.ltCards || [], dC = e.divCards || [];
+      const len = Math.max(stC.length, ltC.length, dC.length);
+      for (let i = 0; i < len; i++) {
+        makeAccountCard({
+          type: 'brokerage',
+          label:    stC[i]?.label || ltC[i]?.label || dC[i]?.label || '',
+          stGains:  stC[i]?.gains,   stLosses: stC[i]?.losses,
+          ltGains:  ltC[i]?.gains,   ltLosses: ltC[i]?.losses,
+          ordDiv:   dC[i]?.ordDiv ?? dC[i]?.qualDiv,
+        });
+      }
     } else {
-      makeGainLossCard(stList, { gains: e.stG, losses: e.stL });
+      // Flat scalar (oldest format)
+      makeAccountCard({ type: 'brokerage', stGains: e.stG, stLosses: e.stL, ltGains: e.ltG, ltLosses: e.ltL, ordDiv: e.oDiv ?? e.qDiv });
     }
 
-    if (e.ltCards) {
-      e.ltCards.forEach(c => makeGainLossCard(ltList, c));
-    } else {
-      makeGainLossCard(ltList, { gains: e.ltG, losses: e.ltL });
-    }
-
-    if (e.divCards) {
-      e.divCards.forEach(c => makeDivCard(divList, c));
-    } else {
-      makeDivCard(divList, { qualDiv: e.qDiv, ordDiv: e.oDiv });
-    }
-
-    // Ensure at least one card per section
-    if (!stList.querySelector('.item-card'))  makeGainLossCard(stList);
-    if (!ltList.querySelector('.item-card'))  makeGainLossCard(ltList);
-    if (!divList.querySelector('.item-card')) makeDivCard(divList);
+    if (!accountList.querySelector('.account-card')) makeAccountCard({ type: 'brokerage' });
 
     inAside.value = e.aside ?? '';
     inNotes.value = e.notes ?? '';
     inFed.value   = e.fedRate ?? '0.25';
+    inLT.value    = e.ltRate  ?? '0.188';
     inMN.value    = e.mnRate  ?? '0.0785';
-
     btnDelete.style.display = '';
     recalc();
   }
 
-  // ── Render saved entries list ─────────────────────────────────────────────
+  // ── Render saved entries ──────────────────────────────────────────────────
   function renderEntries() {
     const data = loadStorage();
     const keys = Object.keys(data).sort((a, b) => {
-      const [aq, ay] = a.split('_');
-      const [bq, by] = b.split('_');
-      const yDiff = parseInt(by) - parseInt(ay);
-      return yDiff !== 0 ? yDiff : parseInt(bq[1]) - parseInt(aq[1]);
+      const [aq, ay] = a.split('_'), [bq, by] = b.split('_');
+      const yd = parseInt(by) - parseInt(ay);
+      return yd !== 0 ? yd : parseInt(bq[1]) - parseInt(aq[1]);
     });
 
-    if (keys.length === 0) {
-      entriesList.innerHTML = '<div class="empty-state">No saved entries yet.</div>';
-      return;
-    }
+    if (keys.length === 0) { entriesList.innerHTML = '<div class="empty-state">No saved entries yet.</div>'; return; }
 
     const active = currentKey();
     entriesList.innerHTML = '';
@@ -864,25 +831,16 @@
         <div class="entry-status ${balance >= 0 ? 'status-over' : 'status-short'}">
           ${balance >= 0 ? '▲ Over' : '▼ Short'} ${fmt(Math.abs(balance))}
         </div>`;
-      row.addEventListener('click', () => {
-        selQ.value = q;
-        selY.value = y;
-        loadEntry(key);
-        renderEntries();
-      });
+      row.addEventListener('click', () => { selQ.value = q; selY.value = y; loadEntry(key); renderEntries(); });
       entriesList.appendChild(row);
     });
   }
 
-  // ── Period change → auto-load ─────────────────────────────────────────────
+  // ── Period change ─────────────────────────────────────────────────────────
   function onPeriodChange() {
     const data = loadStorage();
-    const key = currentKey();
-    if (data[key]) {
-      loadEntry(key);
-    } else {
-      btnDelete.style.display = 'none';
-    }
+    const key  = currentKey();
+    if (data[key]) { loadEntry(key); } else { btnDelete.style.display = 'none'; }
     renderEntries();
   }
 
@@ -897,17 +855,11 @@
     }
   }
 
-  function initQuarter() {
-    const m = new Date().getMonth();
-    selQ.value = m < 3 ? 'Q1' : m < 6 ? 'Q2' : m < 9 ? 'Q3' : 'Q4';
-  }
-
   initYears();
-  initQuarter();
+  const m = new Date().getMonth();
+  selQ.value = m < 3 ? 'Q1' : m < 6 ? 'Q2' : m < 9 ? 'Q3' : 'Q4';
   selQ.addEventListener('change', onPeriodChange);
   selY.addEventListener('change', onPeriodChange);
-
-  // Start with one blank card per section, then auto-load if saved
   clearForm();
   onPeriodChange();
 })();
