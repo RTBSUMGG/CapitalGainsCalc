@@ -46,6 +46,7 @@ A browser-based tool for estimating quarterly capital gains tax liability across
 ### Cards
 - Make Short-Term Gains and Losses, Long-Term Gains and Losses, and Dividends and Interest cards that can be added by clicking a plus button.  
 - At the botton of each section (Short-Term Gains and Losses, Long-Term Gains and Losses, and Dividends and Interest), have a total for Realized Gains and Realized Losses.
+- default to having the 6 cards for each with the following labels: SMA, INTL SMA, Joint Brokerage, General, Escrow, Car Savings
 
 ---
 

@@ -523,6 +523,7 @@
   'use strict';
 
   const STORAGE_KEY = 'cgEntries';
+  const DEFAULT_LABELS = ['SMA', 'INTL SMA', 'Joint Brokerage', 'General', 'Escrow', 'Car Savings'];
 
   // ── DOM refs ──────────────────────────────────────────────────────────────
   const selQ    = document.getElementById('sel-quarter');
@@ -780,9 +781,9 @@
     stList.innerHTML = '';
     ltList.innerHTML = '';
     divList.innerHTML = '';
-    makeGainLossCard(stList);
-    makeGainLossCard(ltList);
-    makeDivCard(divList);
+    DEFAULT_LABELS.forEach(label => makeGainLossCard(stList,  { label }));
+    DEFAULT_LABELS.forEach(label => makeGainLossCard(ltList,  { label }));
+    DEFAULT_LABELS.forEach(label => makeDivCard(divList, { label }));
     inAside.value = '';
     inNotes.value = '';
     inFed.value = '0.25';
